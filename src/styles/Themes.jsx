@@ -19,3 +19,25 @@ export const dark = {
 
     navHeight: '5rem'
 }
+
+export const light = {
+    body: '#ffffff',
+    text: '#282c3f',
+    bodyRgba: '255, 255, 255',
+    textRgba: '40, 44, 63',
+
+    primary: '#ff3f6c', // Myntra Pink
+    secondary: '#535766',
+    grey: '#f5f5f6',
+
+    fontxs: '0.75em',
+    fontsm: '0.875em',
+    fontmd: '1em',
+    fontlg: '1.125em',
+    fontxl: '1.5em',
+    fontxxl: '2em',
+    fontxxxl: '3em',
+    fontBig: '5em',
+
+    navHeight: '5rem'
+}

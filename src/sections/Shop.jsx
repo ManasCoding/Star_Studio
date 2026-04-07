@@ -153,13 +153,17 @@ function Shop() {
 
     let t1 = gsap.timeline();
 
+    const scroller = document.querySelector(".app");
+
     setTimeout(() => {
+      if (!scroller) return;
+
       t1.to(element, {
         scrollTrigger: {
           trigger: element,
           start: "top top",
           end: pinWrapWidth,
-          scroller: ".app",
+          scroller: scroller,
           scrub: true,
           pin: true,
           // markers: true,
@@ -174,7 +178,7 @@ function Shop() {
           trigger: scrollingElement,
           start: "top top",
           end: pinWrapWidth,
-          scroller: ".app",
+          scroller: scroller,
           scrub: true,
           // markers: true,
         },
@@ -186,8 +190,8 @@ function Shop() {
 
     return () => {
       // To clear instances
-      t1.kil();
-      ScrollTrigger.kill();
+      t1.kill();
+      ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);
 

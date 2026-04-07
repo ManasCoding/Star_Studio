@@ -152,13 +152,17 @@ function NewArrival() {
 
     let t1 = gsap.timeline();
 
+    const scroller = document.querySelector(".app");
+
     setTimeout(() => {
+      if (!scroller) return;
+
       t1.to(element, {
         scrollTrigger: {
           trigger: element,
           start: "top top",
           end: "bottom+=100% top-=100%",
-          scroller: ".app",
+          scroller: scroller,
           scrub: true,
           pin: true,
           // markers: true,
@@ -178,7 +182,7 @@ function NewArrival() {
             trigger: scrollingElement,
             start: "top top",
             end: "bottom top",
-            scroller: ".app",
+            scroller: scroller,
             scrub: true,
             // markers: true,
           },
@@ -189,8 +193,8 @@ function NewArrival() {
 
     return () => {
       // To clear instances
-      t1.kil();
-      ScrollTrigger.kill();
+      t1.kill();
+      ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);
 
